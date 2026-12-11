@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bazarino-api
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma db push && npm run start:prod
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PLATFORM_COMMISSION_BPS
+        value: "0"
+      - key: PAYMENT_PROVIDER
+        value: disabled
