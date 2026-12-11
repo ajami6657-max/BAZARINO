@@ -41,7 +41,7 @@ npx prisma migrate deploy
 New products start as drafts and are not publicly searchable until a later publishing/moderation flow activates them.
 
 ## Payments and seller commission
-- Platform commission is configured as **0.5% (50 basis points)** by default.
+- Platform commission is **0% (zero basis points)** by default; seller proceeds are not reduced by a Bazarino platform commission.
 - Each payment stores an immutable checkout-time snapshot: gross amount, commission rate, platform fee, seller net amount and currency.
 - Seller payout accounts store only the payment provider's beneficiary token/reference and masked account suffix; never store card numbers, CVV or raw banking credentials.
 - Payouts are tracked separately from successful customer payments. A payment is not marked as paid out until the provider confirms the transfer.
@@ -62,7 +62,7 @@ Never commit secrets. Configure production secrets in the deployment platform. D
 - `GET /api/v1/orders/mine` — list the signed-in buyer's orders
 - `GET /api/v1/orders/seller` — list orders for the signed-in seller
 
-Order creation snapshots the current listing price and returns the configured 0.5% commission calculation. This creates an order only; checkout, payment collection, and seller payout remain disabled until a supported payment provider is configured.
+Order creation snapshots the current listing price. The platform commission default is 0%; payment collection and seller payouts remain disabled until a supported payment provider is configured. This creates an order only; checkout, payment collection, and seller payout remain disabled until a supported payment provider is configured.
 
 
 ## Cart and order management
@@ -75,3 +75,11 @@ Order creation snapshots the current listing price and returns the configured 0.
 - `POST /api/v1/orders/:id/fulfill` — seller fulfills a paid order
 
 Checkout creates orders only. It does not collect money; payment remains disabled until a supported payment provider is connected.
+
+
+## Free marketplace policy
+- Standard classified-ad plans (30, 60, 90, 120 and 150 days) currently have a zero platform plan price.
+- Platform commission defaults to 0 basis points. Production deployments must also set `PLATFORM_COMMISSION_BPS=0` in their environment; an old deployment override can otherwise supersede the repository default.
+- The public website at `web/index.html` is currently a bilingual visual preview with sample listings. Its login, listing and store dialogs are demos and do not yet submit data to the API.
+- The live API is not deployed by GitHub Pages. Deploy the NestJS API and PostgreSQL separately, configure `DATABASE_URL` and a strong `JWT_SECRET`, then connect the website/mobile clients to the deployed API base URL.
+- “Free” means no Bazarino listing-plan charge or platform commission. Hosting, domain names, payment-provider fees, taxes and third-party services may have their own costs or free-tier limits.
