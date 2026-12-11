@@ -3,11 +3,11 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { CreateClassifiedAdDto } from './dto/create-classified-ad.dto';
 
 const AD_PLANS = {
-  P1: { durationDays: 30, priceToman: 50000 },
-  P2: { durationDays: 60, priceToman: 150000 },
-  P3: { durationDays: 90, priceToman: 225000 },
-  P4: { durationDays: 120, priceToman: 300000 },
-  P5: { durationDays: 150, priceToman: 380000 },
+  P1: { durationDays: 30, priceToman: 0 },
+  P2: { durationDays: 60, priceToman: 0 },
+  P3: { durationDays: 90, priceToman: 0 },
+  P4: { durationDays: 120, priceToman: 0 },
+  P5: { durationDays: 150, priceToman: 0 },
 } as const;
 
 @Injectable()
