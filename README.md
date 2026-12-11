@@ -83,3 +83,12 @@ Checkout creates orders only. It does not collect money; payment remains disable
 - The public website at `web/index.html` is currently a bilingual visual preview with sample listings. Its login, listing and store dialogs are demos and do not yet submit data to the API.
 - The live API is not deployed by GitHub Pages. Deploy the NestJS API and PostgreSQL separately, configure `DATABASE_URL` and a strong `JWT_SECRET`, then connect the website/mobile clients to the deployed API base URL.
 - “Free” means no Bazarino listing-plan charge or platform commission. Hosting, domain names, payment-provider fees, taxes and third-party services may have their own costs or free-tier limits.
+
+## Free-tier API deployment (Render + external PostgreSQL)
+1. Create a free PostgreSQL database with a provider such as Neon and copy its pooled or direct connection string. Keep the password private.
+2. In Render, choose **New → Blueprint**, connect this repository and select the `main` branch. Render will read `render.yaml` and create the free `bazarino-api` web service.
+3. When prompted, set the secret `DATABASE_URL` to the PostgreSQL connection string. Render generates `JWT_SECRET` automatically. Confirm `PLATFORM_COMMISSION_BPS=0` remains set.
+4. The service runs Prisma schema synchronization at startup, then starts NestJS. Its health endpoint is `/api/v1/health`.
+5. Copy the public Render service URL. The static GitHub Pages website still needs its API client configured to use that URL before registration, search and listing forms become live.
+
+Free Render web services can sleep after inactivity, so the first request may be slow. A free-tier deployment is suitable for a prototype, not a guaranteed always-on production marketplace. Never commit database URLs, passwords or JWT secrets.
